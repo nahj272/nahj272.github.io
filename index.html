@@ -1,11 +1,168 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>개발자 포트폴리오</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나혜진 포트폴리오</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <h1>안녕하세요.</h1>
+
+  <!-- 상단 메뉴 = 페이지 넘기기 탭 -->
+  <header class="nav">
+    <a href="#" class="logo" data-go="0">HYEJIN<span>.</span></a>
+    <nav>
+      <button class="tab on" data-go="0">표지</button>
+      <button class="tab" data-go="1">소개</button>
+      <button class="tab" data-go="2">도구</button>
+      <button class="tab" data-go="3">작업</button>
+      <button class="tab" data-go="4">연락</button>
+    </nav>
+  </header>
+
+  <main class="book">
+
+    <!-- 왼쪽: 캐릭터 칸 (항상 그대로) -->
+    <div class="art">
+      <div class="lines"></div>
+      <div class="bubble" id="bubble">안녕하세요! 나혜진이에요.</div>
+      <img src="img/char.png" alt="나혜진 캐릭터" class="char" id="char" />
+      <span class="fx">두근</span>
+    </div>
+
+    <!-- 오른쪽: 페이지 -->
+    <div class="pages">
+
+      <!-- 0. 표지 -->
+      <section class="page on">
+        <p class="vol">VOL.01 · 신입 디자이너 편</p>
+        <h1>손님을 알던 사람이<br />화면을 만듭니다</h1>
+        <p class="lead">
+          호텔·레스토랑·카페에서 10년 동안 사람을 만났고,
+          이제 피그마로 그리고 <b>리액트로 직접 만드는</b> 디자이너가 되었어요.
+        </p>
+        <ul class="tags">
+          <li>UX/UI 디자인</li>
+          <li>React</li>
+          <li>콘텐츠 기획</li>
+        </ul>
+      </section>
+
+      <!-- 1. 소개 -->
+      <section class="page">
+        <h2 class="ch"><span>CH.1</span> 프롤로그</h2>
+
+        <div class="intro">
+          <div class="polaroid">
+            <img src="img/me.jpg" alt="나혜진 사진" />
+            <p>실제 모습</p>
+          </div>
+          <div>
+            <p class="say">“주문 받던 손으로,<br />이제 화면을 만들어요.”</p>
+            <p class="desc">
+              10년 동안 손님이 어디서 망설이는지, 무엇을 다시 묻는지 가장 가까이서 봤어요.
+              그 경험을 UX로 옮기고, 디자인한 화면을 React로 직접 구현합니다.
+            </p>
+          </div>
+        </div>
+
+        <ol class="road">
+          <li><b>호텔 F&B</b><span>손님 관찰</span></li>
+          <li><b>레스토랑</b><span>동선 정리</span></li>
+          <li><b>카페</b><span>취향 기억</span></li>
+          <li class="now"><b>UX/UI</b><span>지금 여기!</span></li>
+        </ol>
+
+        <div class="cuts">
+          <p>손님 관찰 <i>→</i> <b>사용자 리서치</b></p>
+          <p>주문 동선 <i>→</i> <b>화면 흐름</b></p>
+          <p>메뉴판 <i>→</i> <b>정보 구조</b></p>
+        </div>
+      </section>
+
+      <!-- 2. 도구 -->
+      <section class="page">
+        <h2 class="ch"><span>CH.2</span> 쓰는 도구</h2>
+
+        <div class="box">
+          <h3 class="sub">Design</h3>
+          <ul class="chips">
+            <li>Figma</li>
+            <li>Photoshop</li>
+            <li>Illustrator</li>
+            <li>Premiere Pro</li>
+          </ul>
+        </div>
+
+        <div class="box dark">
+          <h3 class="sub">Code</h3>
+          <ul class="chips">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li class="hot">React</li>
+            <li>Node · Express</li>
+            <li>PostgreSQL</li>
+            <li>Git</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 3. 작업 -->
+      <section class="page">
+        <h2 class="ch"><span>CH.3</span> 에피소드</h2>
+
+        <div class="works">
+          <a class="card" href="#">
+            <div class="thumb t1">cupnote</div>
+            <div class="info">
+              <p class="ep">EP.01 · 개인</p>
+              <h3>cupnote</h3>
+              <p>커피 기록 웹앱. 피그마부터 React·DB까지 직접.</p>
+            </div>
+          </a>
+          <a class="card" href="#">
+            <div class="thumb t2">돌하루팡</div>
+            <div class="info">
+              <p class="ep">EP.02 · 팀 ‘카링’</p>
+              <h3>돌하루팡 리뉴얼</h3>
+              <p>제주 렌트카 비교 사이트. 메인 페이지·기획 담당.</p>
+            </div>
+          </a>
+          <a class="card" href="#">
+            <div class="thumb t3">COFFEE RUSH</div>
+            <div class="info">
+              <p class="ep">EP.03 · 진행 중</p>
+              <h3>커피 러시 웹게임</h3>
+              <p>보드게임을 웹으로. 규칙 정리부터 튜토리얼까지.</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 4. 연락 -->
+      <section class="page end">
+        <p class="next">To be continued…</p>
+        <h2>다음 화는<br />함께 만들어요</h2>
+        <div class="links">
+          <a href="https://github.com/nahj272" target="_blank">GitHub</a>
+          <a href="mailto:">Email</a>
+        </div>
+      </section>
+
+      <!-- 페이지 넘김 버튼 -->
+      <div class="flip">
+        <button id="prev">←</button>
+        <span id="num">1 / 5</span>
+        <button id="next">→</button>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
