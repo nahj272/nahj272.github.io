@@ -1,40 +1,53 @@
-// 페이지마다 캐릭터가 하는 말
-const lines = [
-  "안녕하세요! 나혜진이에요.",
-  "10년 동안 손님을 만났어요.",
-  "그리고, 만들고, 편집해요!",
-  "제가 만든 이야기들이에요.",
-  "연락 기다릴게요!",
-];
+// 휴대폰(767px 이하)이면 웹툰처럼 세로 스크롤, 아니면 만화책 넘기기
+const phone = window.matchMedia("(max-width: 767px)");
+const book = document.getElementById("book");
 
-const pages = document.querySelectorAll(".page");
-const tabs = document.querySelectorAll(".tab");
-const bubble = document.getElementById("bubble");
-const num = document.getElementById("num");
-let now = 0;
+if (phone.matches) {
+  // 읽은 만큼 위쪽 바 채우기
+  const bar = document.getElementById("bar");
+  window.addEventListener("scroll", () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (scrollY / max) * 100 + "%";
+  });
+} else {
+  // 태블릿(1024px 미만)은 한 쪽씩, PC는 두 쪽 펼쳐서
+  const tablet = innerWidth < 1024;
+  const w = tablet ? innerWidth - 40 : (innerWidth - 40) / 2;
+  const h = innerHeight - 40;
 
-// n번 페이지로 넘기기
-function go(n) {
-  now = (n + pages.length) % pages.length;
-  pages.forEach((p, i) => p.classList.toggle("on", i === now));
-  tabs.forEach((t, i) => t.classList.toggle("on", i === now));
-  bubble.textContent = lines[now];
-  num.textContent = `${now + 1} / ${pages.length}`;
+  const flip = new St.PageFlip(book, {
+    width: Math.round(w),
+    height: Math.round(h),
+    size: "stretch",
+    minWidth: tablet ? 520 : 300,
+    maxWidth: 2000,
+    minHeight: 400,
+    maxHeight: 2000,
+    usePortrait: tablet,
+    showCover: false,
+    flippingTime: 900,
+    maxShadowOpacity: 0.45,
+    mobileScrollSupport: false,
+  });
+  flip.loadFromHTML(document.querySelectorAll(".page"));
+
+  // '다음 장' 버튼, 방향키
+  document.querySelectorAll(".next").forEach((b) =>
+    b.addEventListener("click", () => flip.flipNext())
+  );
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") flip.flipNext();
+    if (e.key === "ArrowLeft") flip.flipPrev();
+  });
 }
 
-// 메뉴, 로고 클릭
-document.querySelectorAll("[data-go]").forEach((el) => {
-  el.addEventListener("click", (e) => {
-    e.preventDefault();
-    go(Number(el.dataset.go));
-  });
-});
+// 화면 크기가 휴대폰 ↔ PC로 바뀌면 새로 그리기
+phone.addEventListener("change", () => location.reload());
 
-// 화살표 버튼, 캐릭터 클릭, 키보드
-document.getElementById("prev").addEventListener("click", () => go(now - 1));
-document.getElementById("next").addEventListener("click", () => go(now + 1));
-document.getElementById("char").addEventListener("click", () => go(now + 1));
-document.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowRight") go(now + 1);
-  if (e.key === "ArrowLeft") go(now - 1);
+// 이메일 주소 복사
+const copy = document.getElementById("copy");
+copy.addEventListener("click", () => {
+  navigator.clipboard.writeText("nahj272@gmail.com");
+  copy.textContent = "복사됐어요!";
+  setTimeout(() => (copy.textContent = "주소 복사"), 1500);
 });
