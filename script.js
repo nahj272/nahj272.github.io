@@ -12,17 +12,29 @@ if (phone.matches) {
 } else {
   // 태블릿(1024px 미만)은 한 쪽씩, PC는 두 쪽 펼쳐서
   const tablet = innerWidth < 1024;
-  const w = tablet ? innerWidth - 40 : (innerWidth - 40) / 2;
-  const h = innerHeight - 40;
+
+  // 한 쪽 = 만화책 128 x 182 비율로 고정 (640 x 910px로 디자인)
+  const PW = 640;
+  const PH = 910;
+  const BW = tablet ? PW : PW * 2; // 책 전체 너비
+  book.style.width = BW + "px";
+  book.style.height = PH + "px";
+
+  // 화면에 맞춰 책 전체를 같은 비율로 키우고 줄이기
+  let k = 1;
+  function fit() {
+    k = Math.min(innerWidth / BW, innerHeight / PH); // 여백 없이 화면 높이에 꽉
+    const x = (innerWidth - BW * k) / 2;
+    const y = (innerHeight - PH * k) / 2;
+    book.style.transform = `translate(${x}px, ${y}px) scale(${k})`;
+  }
+  fit();
+  window.addEventListener("resize", fit);
 
   const flip = new St.PageFlip(book, {
-    width: Math.round(w),
-    height: Math.round(h),
-    size: "stretch",
-    minWidth: tablet ? 520 : 300,
-    maxWidth: 2000,
-    minHeight: 400,
-    maxHeight: 2000,
+    width: PW,
+    height: PH,
+    size: "fixed",
     usePortrait: tablet,
     showCover: false,
     flippingTime: 900,
@@ -31,13 +43,52 @@ if (phone.matches) {
   });
   flip.loadFromHTML(document.querySelectorAll(".page"));
 
-  // '다음 장' 버튼, 방향키
+  // 책을 키우고 줄였으니 마우스 위치도 같은 비율로 맞춰주기
+  const ui = flip.getUI();
+  ui.getMousePos = (cx, cy) => {
+    const r = ui.distElement.getBoundingClientRect();
+    return { x: (cx - r.left) / k, y: (cy - r.top) / k };
+  };
+
+  // 오른쪽 아래 모서리 안에 있는지 확인
+  function inCorner(pos) {
+    const r = flip.getRender().getRect();
+    const size = Math.max(80, r.pageWidth * 0.22);
+    return pos.x > r.left + r.width - size && pos.y > r.top + r.height - size;
+  }
+
+  // 마우스를 올렸을 때 접히는 모서리: 오른쪽 아래만
+  const ctrl = flip.getFlipController();
+  const showCorner = ctrl.showCorner.bind(ctrl);
+  ctrl.showCorner = (pos) => showCorner(inCorner(pos) ? pos : { x: -1, y: -1 });
+
+  // 잡고 끌거나 클릭해서 넘기기: 오른쪽 아래에서 시작할 때만
+  const startTouch = flip.startUserTouch.bind(flip);
+  flip.startUserTouch = (pos) => {
+    if (inCorner(pos)) startTouch(pos);
+  };
+
+  // 버튼·키보드로 넘길 때도 아래 모서리에서 넘어가게
+  const next = flip.flipNext.bind(flip);
+  const prev = flip.flipPrev.bind(flip);
+  flip.flipNext = () => next("bottom");
+  flip.flipPrev = () => prev("bottom");
+
+  // '다음 장' 버튼
   document.querySelectorAll(".next").forEach((b) =>
     b.addEventListener("click", () => flip.flipNext())
   );
+
+  // 키보드: → · 스페이스바 · 엔터 = 다음 장, ← = 이전 장
   document.addEventListener("keydown", (e) => {
+    const onBtn = e.target.closest("a, button"); // 버튼에 있을 땐 버튼 동작 그대로
+
     if (e.key === "ArrowRight") flip.flipNext();
     if (e.key === "ArrowLeft") flip.flipPrev();
+    if ((e.key === " " || e.key === "Enter") && !onBtn) {
+      e.preventDefault();
+      flip.flipNext();
+    }
   });
 }
 
