@@ -337,6 +337,9 @@ h1 {
   .tone:has(.tall) { min-height: 460px; }
 
   .title { padding: 26px 22px; }
+  /* 제목은 좁은 화면에서도 2줄 그대로: 화면 너비에 맞춰 글자 크기 조절 */
+  h1 { font-size: min(56px, calc((100vw - 90px) / 9.6)); white-space: nowrap; }
+  .title .memo { font-size: min(22px, calc((100vw - 90px) / 13.5)); white-space: nowrap; }
   .step { padding: 16px 18px; }
   .card { grid-template-rows: 120px auto; }
   .info { padding-bottom: 40px; }
