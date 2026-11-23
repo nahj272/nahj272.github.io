@@ -14,6 +14,15 @@
   <!-- 휴대폰에서 읽은 만큼 차오르는 바 -->
   <div class="bar"><span id="bar"></span></div>
 
+  <!-- 책 옆 카페 테이블 소품 (PC에서만 보임) -->
+  <div class="desk" aria-hidden="true">
+    <img src="img/cup.png" alt="" class="cup" />
+    <!-- 핸드폰: 누르면 연락처 페이지로 -->
+    <button class="phone" id="phone" data-tip="연락처" aria-label="연락처로 가기">
+      <img src="img/phone.png" alt="" />
+    </button>
+  </div>
+
   <main class="book" id="book">
 
     <!-- ===== 표지 (1~2쪽) ===== -->
@@ -57,11 +66,11 @@
       <p class="num">2</p>
     </div>
 
-    <!-- ===== 1화 소개 (3~4쪽) ===== -->
+    <!-- ===== 프롤로그 소개 (3~4쪽) ===== -->
     <div class="page l">
       <div class="in p3">
         <div class="cut tone">
-          <p class="box">1화 · 프롤로그</p>
+          <p class="box">프롤로그</p>
           <img src="img/point.png" alt="손가락으로 가리키는 캐릭터" class="pic mid" />
           <p class="bubble sm">제 이야기,<br />들어볼래요?</p>
         </div>
@@ -103,11 +112,11 @@
       <p class="num">4</p>
     </div>
 
-    <!-- ===== 2화 도구 (5~6쪽) ===== -->
+    <!-- ===== 프롤로그 도구 (5~6쪽) ===== -->
     <div class="page l">
       <div class="in one">
         <div class="cut tone">
-          <p class="box">2화 · 쓰는 도구</p>
+          <p class="box">프롤로그 · 쓰는 도구</p>
           <img src="img/stand.png" alt="가방을 멘 캐릭터 전신" class="pic tall" />
           <p class="bubble">그리고,<br />만들고,<br />편집해요.</p>
         </div>
@@ -144,21 +153,21 @@
       <p class="num">6</p>
     </div>
 
-    <!-- ===== 3화 작업 (7~8쪽) ===== -->
+    <!-- ===== 프롤로그 작업 (7~8쪽) ===== -->
     <div class="page l">
       <div class="in p7">
         <div class="cut tone">
-          <p class="box">3화 · 에피소드</p>
+          <p class="box">프롤로그 · 작업</p>
           <img src="img/glance.png" alt="옆을 보는 캐릭터" class="pic side" />
           <p class="bubble sm">제가 만든<br />이야기들이에요.</p>
         </div>
         <article class="cut txt card">
-          <div class="thumb t1">cupnote</div>
+          <div class="thumb t2">고정콕</div>
           <div class="info">
-            <p class="ep">EP.01 · 개인 프로젝트</p>
-            <h3>cupnote</h3>
-            <p>마신 커피를 기록하고 새 카페를 찾는 웹앱. 피그마 디자인부터 React·DB까지 직접 만들었어요.</p>
-            <ul class="mini"><li>Figma</li><li>React</li><li>Express</li></ul>
+            <p class="ep">No.01 · 팀 프로젝트</p>
+            <h3>고정콕</h3>
+            <p>흩어진 구독·고정지출을 한곳에서 관리하는 웹 서비스. 결제 캘린더·지출 리포트·설정을 디자인하고 React로 구현했어요.</p>
+            <ul class="mini"><li>Figma</li><li>React</li><li>Supabase</li></ul>
             <a href="#" class="more">자세히 보기 →</a>
           </div>
         </article>
@@ -169,34 +178,35 @@
     <div class="page r">
       <div class="in p8">
         <article class="cut txt card">
-          <div class="thumb t2">돌하루팡</div>
+          <div class="thumb t1">cupnote</div>
           <div class="info">
-            <p class="ep">EP.02 · 팀 프로젝트 ‘카링’</p>
-            <h3>돌하루팡 리뉴얼</h3>
-            <p>제주 렌트카 가격비교 사이트 리뉴얼. 메인 페이지와 기획 문서·PPT를 맡았어요.</p>
-            <ul class="mini"><li>리뉴얼</li><li>HTML/CSS/JS</li><li>기획</li></ul>
+            <p class="ep">No.02 · 개인 프로젝트</p>
+            <h3>cupnote</h3>
+            <p>마신 커피를 기록하고 새 카페를 찾는 웹앱. 피그마 디자인부터 React·DB까지 직접 만들었어요.</p>
+            <ul class="mini"><li>Figma</li><li>React</li><li>Express</li></ul>
             <a href="#" class="more">자세히 보기 →</a>
           </div>
         </article>
         <article class="cut txt card">
           <div class="thumb t3">COFFEE RUSH</div>
           <div class="info">
-            <p class="ep">EP.03 · 진행 중</p>
+            <p class="ep">No.03 · 개인 프로젝트</p>
             <h3>커피 러시 웹게임</h3>
-            <p>좋아하는 보드게임을 웹으로 옮기는 중. 규칙 정리부터 튜토리얼 기획까지 했어요.</p>
-            <ul class="mini"><li>게임 기획</li><li>웹 이식</li></ul>
+            <p>보드게임을 할 때 번거로운 세팅과 점수 계산을 웹에서 쉽게 할 수 있게 만들었어요.</p>
+            <ul class="mini"><li>웹 기획</li><li>UX/UI</li></ul>
             <a href="#" class="more">자세히 보기 →</a>
           </div>
         </article>
+        <p class="etc">기타 작업 · <a href="#">돌하루팡 리뉴얼</a> <span>(팀 ‘카링’, 제주 렌트카 가격비교 사이트)</span></p>
       </div>
       <p class="num">8</p>
     </div>
 
-    <!-- ===== 마지막 화 (9~10쪽) ===== -->
+    <!-- ===== 프롤로그 끝 (9~10쪽) ===== -->
     <div class="page l">
       <div class="in one">
         <div class="cut tone">
-          <p class="box">마지막 화</p>
+          <p class="box">프롤로그 끝</p>
           <img src="img/shy.png" alt="부끄러워하는 캐릭터" class="pic mid" />
           <p class="bubble">끝까지 봐주셔서<br />고마워요!</p>
         </div>
@@ -208,7 +218,7 @@
       <div class="in one">
         <div class="cut txt end">
           <p class="next-ep">To be continued…</p>
-          <h2>다음 화는<br />함께 만들어요</h2>
+          <h2>1화를<br />함께 만들어요</h2>
           <a href="mailto:nahj272@gmail.com" class="mail">nahj272@gmail.com</a>
           <div class="links">
             <button class="copy" id="copy">주소 복사</button>

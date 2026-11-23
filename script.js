@@ -27,6 +27,10 @@ if (phone.matches) {
     const x = (innerWidth - BW * k) / 2;
     const y = (innerHeight - PH * k) / 2;
     book.style.transform = `translate(${x}px, ${y}px) scale(${k})`;
+
+    // 책 양옆 빈 공간 너비 → 테이블 소품 크기·위치에 사용
+    document.body.style.setProperty("--side", x + "px");
+    document.body.classList.toggle("narrow", x < 70); // 공간이 너무 좁으면 소품 숨김
   }
   fit();
   window.addEventListener("resize", fit);
@@ -73,6 +77,11 @@ if (phone.matches) {
   const prev = flip.flipPrev.bind(flip);
   flip.flipNext = () => next("bottom");
   flip.flipPrev = () => prev("bottom");
+
+  // 핸드폰을 누르면 연락처 페이지(9~10쪽)로
+  document.getElementById("phone").addEventListener("click", () => {
+    flip.flip(tablet ? 9 : 8, "bottom");
+  });
 
   // '다음 장' 버튼
   document.querySelectorAll(".next").forEach((b) =>
