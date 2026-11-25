@@ -6,7 +6,9 @@
   <title>나혜진 포트폴리오</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gaegu:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gaegu:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <!-- LevelUp: 쓰는 글자만 내려받는 버전 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/hada0127/hada-type-levelup@v2026.10.21/css/levelup-subset.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -38,15 +40,14 @@
         <span class="note-sub">nahj272@gmail.com</span>
       </span>
     </button>
-    <!-- 전화 알림 (script.js PHONE) -->
-    <button class="note" id="tel-note" tabindex="-1" hidden>
-      <span class="app tel-app" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="#fff"/></svg>
+    <button class="note" data-copy="nahj272@naver.com" tabindex="-1">
+      <span class="app mail-app" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M3 6.5h18v11H3z" fill="#fff"/><path d="M3 6.5l9 7 9-7" fill="none" stroke="#1a7cf5" stroke-width="1.6"/></svg>
       </span>
       <span class="note-body">
-        <span class="note-top"><b>전화</b><time>지금</time></span>
-        <span class="tel-num"></span>
-        <span class="note-sub">누르면 번호가 복사돼요.</span>
+        <span class="note-top"><b>메일</b><time>지금</time></span>
+        <span>연락 기다릴게요.</span>
+        <span class="note-sub">nahj272@naver.com</span>
       </span>
     </button>
   </div>
@@ -62,7 +63,7 @@
           <ul class="tags">
             <li>UX/UI 디자인</li>
             <li>React</li>
-            <li>콘텐츠 기획</li>
+            <li>서비스 기획</li>
           </ul>
           <p class="memo">★ 서비스업 10년 차, UX/UI 신입</p>
           <a href="https://github.com/nahj272/nahj272#readme" target="_blank" rel="noopener" class="all">GitHub에서 전체보기</a>
@@ -106,8 +107,8 @@
         <div class="cut txt intro">
           <p class="say">주문 받던 손으로,<br />이제 화면을 만들어요.</p>
           <p class="desc">
-            10년 동안 손님이 어디서 망설이는지, 무엇을 다시 묻는지 가장 가까이서 봤어요.
-            그 경험을 UX로 옮기고, 디자인한 화면을 React로 직접 구현합니다.
+            10년 동안 손님이 망설이는 순간을 가장 가까이서 봤어요.<br />
+            그 경험으로 UX를 설계하고, React로 직접 구현해요.
           </p>
         </div>
       </div>
@@ -119,17 +120,17 @@
         <div class="cut txt step">
           <p class="box">현장에서 배운 것</p>
           <p class="place">호텔 F&B</p>
-          <p class="from">손님을 살피던 눈</p>
+          <p class="from">연회 때 32명을 동시에 살피던 눈</p>
           <p class="to">→ 사용자 리서치</p>
         </div>
         <div class="cut txt step tone">
           <p class="place">레스토랑</p>
-          <p class="from">바쁜 주문 동선</p>
+          <p class="from">20테이블을 오가던 주문 동선</p>
           <p class="to">→ 화면 흐름 설계</p>
         </div>
         <div class="cut txt step tone">
           <p class="place">카페</p>
-          <p class="from">메뉴판 구성</p>
+          <p class="from">레시피 60가지 이상을 외운 기억력</p>
           <p class="to">→ 정보 구조</p>
         </div>
         <div class="cut coral now">
@@ -162,6 +163,7 @@
             <li>Photoshop</li>
             <li>Illustrator</li>
             <li>Premiere Pro</li>
+            <li>After Effects</li>
           </ul>
           <img src="img/smile.png" alt="웃는 캐릭터" class="pic corner" />
         </div>
@@ -182,23 +184,14 @@
       <p class="num">6</p>
     </div>
 
-    <!-- ===== 프롤로그 작업 (7~8쪽) ===== -->
+    <!-- ===== 프롤로그 작업: 팀 (7~8쪽) ===== -->
     <div class="page l">
-      <div class="in p7">
+      <div class="in one p7">
         <div class="cut tone">
           <p class="box">프롤로그 · 작업</p>
           <img src="img/glance.png" alt="옆을 보는 캐릭터" class="pic side" />
-          <p class="bubble sm">제가 만든<br />이야기들이에요.</p>
+          <p class="bubble">제가 만든<br />이야기들이에요.</p>
         </div>
-        <article class="cut txt card">
-          <div class="thumb t2">고정콕</div>
-          <div class="info">
-            <div class="head"><p class="ep">No.01 팀 프로젝트</p><a href="#" class="more">자세히 보기 →</a></div>
-            <h3>고정콕</h3>
-            <p>흩어진 구독·고정지출을 한곳에서 관리하는 웹 서비스. 결제 캘린더·지출 리포트·설정을 디자인하고 React로 구현했어요.</p>
-            <ul class="mini"><li>Figma</li><li>React</li><li>Supabase</li></ul>
-          </div>
-        </article>
       </div>
       <p class="num">7</p>
     </div>
@@ -206,28 +199,64 @@
     <div class="page r">
       <div class="in p8">
         <article class="cut txt card">
-          <div class="thumb t1">cupnote</div>
+          <div class="thumb t2">고정콕</div>
           <div class="info">
-            <div class="head"><p class="ep">No.02 개인 프로젝트</p><a href="#" class="more">자세히 보기 →</a></div>
-            <h3>cupnote</h3>
-            <p>마신 커피를 기록하고 새 카페를 찾는 웹앱. 피그마 디자인부터 React·DB까지 직접 만들었어요.</p>
+            <div class="head"><p class="ep">No.01 팀 프로젝트</p><a href="#" class="more">자세히 보기 →</a></div>
+            <h3>고정콕</h3>
+            <p>흩어진 구독·고정지출을 한곳에서 관리하는 웹 서비스예요.</p>
             <ul class="mini"><li>Figma</li><li>React</li><li>Supabase</li></ul>
           </div>
         </article>
         <article class="cut txt card">
-          <div class="thumb t3">COFFEE RUSH</div>
+          <div class="thumb t4">돌하루팡</div>
           <div class="info">
-            <div class="head"><p class="ep">No.03 개인 프로젝트</p><a href="#" class="more">자세히 보기 →</a></div>
-            <h3>커피 러시 웹게임</h3>
-            <p>보드게임을 할 때 번거로운 세팅과 점수 계산을 웹에서 쉽게 할 수 있게 만들었어요.</p>
-            <ul class="mini"><li>웹 기획</li><li>UX/UI</li></ul>
+            <div class="head"><p class="ep">No.02 팀 프로젝트 · 카링</p><a href="#" class="more">자세히 보기 →</a></div>
+            <h3>돌하루팡 리뉴얼</h3>
+            <p>제주 렌트카 가격비교 사이트를 리뉴얼했어요.</p>
+            <ul class="mini"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
           </div>
         </article>
       </div>
       <p class="num">8</p>
     </div>
 
-    <!-- ===== 프롤로그 끝 (9~10쪽) ===== -->
+    <!-- ===== 프롤로그 작업: 개인 (9~10쪽) ===== -->
+    <div class="page l">
+      <div class="in one">
+        <div class="cut tone">
+          <p class="box">프롤로그 · 개인 작업</p>
+          <img src="img/char.png" alt="서 있는 캐릭터 전신" class="pic tall" />
+          <p class="bubble">혼자서도<br />만들어 봤어요!</p>
+        </div>
+      </div>
+      <p class="num">9</p>
+    </div>
+
+    <div class="page r">
+      <div class="in p8">
+        <article class="cut txt card">
+          <div class="thumb t1">cupnote</div>
+          <div class="info">
+            <div class="head"><p class="ep">No.03 개인 프로젝트</p><a href="#" class="more">자세히 보기 →</a></div>
+            <h3>cupnote</h3>
+            <p>생활 반경 카페를 추천받고, 커피 기록으로 취향까지 분석해요.</p>
+            <ul class="mini"><li>Figma</li><li>React</li><li>Supabase</li></ul>
+          </div>
+        </article>
+        <article class="cut txt card">
+          <div class="thumb t3">COFFEE RUSH</div>
+          <div class="info">
+            <div class="head"><p class="ep">No.04 개인 프로젝트</p><a href="#" class="more">자세히 보기 →</a></div>
+            <h3>커피 러시 웹게임</h3>
+            <p>번거로운 보드게임 세팅과 점수 계산을 웹으로 쉽게 해줘요.</p>
+            <ul class="mini"><li>웹 기획</li><li>UX/UI</li></ul>
+          </div>
+        </article>
+      </div>
+      <p class="num">10</p>
+    </div>
+
+    <!-- ===== 프롤로그 끝 (11~12쪽) ===== -->
     <div class="page l">
       <div class="in one">
         <div class="cut tone">
@@ -236,7 +265,7 @@
           <p class="bubble">끝까지 봐주셔서<br />고마워요!</p>
         </div>
       </div>
-      <p class="num">9</p>
+      <p class="num">11</p>
     </div>
 
     <div class="page r">
@@ -244,16 +273,17 @@
         <div class="cut txt end">
           <p class="next-ep">To be continued…</p>
           <h2>1화를<br />함께 만들어요</h2>
-          <a href="mailto:nahj272@gmail.com" class="mail">nahj272@gmail.com</a>
-          <!-- 전화번호 (script.js PHONE) -->
-          <a class="tel" id="tel" hidden></a>
+          <div class="mails">
+            <a href="mailto:nahj272@gmail.com" class="mail">gmail</a>
+            <a href="mailto:nahj272@naver.com" class="mail">naver</a>
+          </div>
           <div class="links">
             <a href="https://github.com/nahj272" target="_blank">GitHub</a>
           </div>
           <img src="img/heart.png" alt="" class="heart" />
         </div>
       </div>
-      <p class="num">10</p>
+      <p class="num">12</p>
     </div>
 
   </main>

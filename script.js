@@ -1,6 +1,3 @@
-// 전화번호 (비워 두면 숨김) 나중에 추가
-const PHONE = "";
-
 // 휴대폰(767px 이하)이면 웹툰처럼 세로 스크롤, 아니면 만화책 넘기기
 const phone = window.matchMedia("(max-width: 767px)");
 const narrowScreen = window.matchMedia("(max-width: 1023px)");
@@ -104,11 +101,11 @@ if (phone.matches) {
   flip.flipNext = () => next("bottom");
   flip.flipPrev = () => prev("bottom");
 
-  // 핸드폰을 누르면 연락처 페이지(9~10쪽)로
+  // 핸드폰을 누르면 연락처 페이지(11~12쪽)로
   // 이미 연락처 페이지면: 짧게 진동 + 아이폰 알림
   const phoneBtn = document.getElementById("phone");
   const notes = document.getElementById("notes");
-  const lastPage = tablet ? 9 : 8;
+  const lastPage = tablet ? 11 : 10;
 
   // 3.5초 뒤 자동으로 닫기 (마우스를 올리면 멈춤)
   let hideTimer;
@@ -140,9 +137,9 @@ if (phone.matches) {
   });
   phoneBtn.addEventListener("animationend", () => phoneBtn.classList.remove("buzz"));
 
-  // 커피 잔: 작업 페이지(7~8쪽)에선 빈 잔, 누르면 작업 페이지로
+  // 커피 잔: 작업 페이지(7~10쪽)에선 빈 잔, 누르면 작업 페이지로
   const cupBtn = document.getElementById("cup");
-  const onWork = (i) => i === 6 || i === 7;
+  const onWork = (i) => i >= 6 && i <= 9;
   function updateCup(i) {
     cupBtn.classList.toggle("empty", onWork(i));
     cupBtn.dataset.tip = "작업";
@@ -200,24 +197,15 @@ function redraw() {
 phone.addEventListener("change", redraw);
 narrowScreen.addEventListener("change", redraw);
 
-// 전화번호 채우기
-if (PHONE) {
-  const tel = document.getElementById("tel");
-  tel.textContent = PHONE;
-  tel.href = "tel:" + PHONE.replace(/[^\d+]/g, "");
-  tel.hidden = false;
-
-  document.querySelector("#tel-note .tel-num").textContent = PHONE;
-  document.getElementById("tel-note").dataset.copy = PHONE;
-  document.getElementById("tel-note").hidden = false;
-}
-
-// 이메일 주소: PC·태블릿은 복사, 휴대폰은 메일 앱
-const mail = document.querySelector(".mail");
-mail.addEventListener("click", (e) => {
-  if (phone.matches) return;
-  e.preventDefault();
-  navigator.clipboard.writeText("nahj272@gmail.com");
-  mail.textContent = "복사됐어요!";
-  setTimeout(() => (mail.textContent = "nahj272@gmail.com"), 1500);
+// 이메일 버튼: PC·태블릿은 주소 복사, 휴대폰은 메일 앱
+document.querySelectorAll(".mail").forEach((mail) => {
+  const label = mail.textContent;
+  const address = mail.href.replace("mailto:", "");
+  mail.addEventListener("click", (e) => {
+    if (phone.matches) return;
+    e.preventDefault();
+    navigator.clipboard.writeText(address);
+    mail.textContent = "복사됐어요!";
+    setTimeout(() => (mail.textContent = label), 1500);
+  });
 });
