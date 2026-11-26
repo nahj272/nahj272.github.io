@@ -240,7 +240,22 @@ h1 {
 .one { grid-template-rows: 1fr; }
 .one .bubble { top: 12%; right: 8%; }
 .one .mid { height: 62%; }
-
+/* 9쪽: 그림 크기를 컷에 맞추고, 말풍선은 그림 기준으로 머리 옆에 */
+.tone:has(.sit) { container-type: size; }
+.tone:has(.sit) > * { --h: min(100cqh - 120px, 100cqw * 1315 / 1197); } /* 위쪽은 말풍선 자리 */
+.sit { left: 50%; height: var(--h); transform: translateX(-58%); }
+.tone:has(.sit) > .bubble { top: auto; right: auto; bottom: calc(var(--h) * .7 - 4px); left: calc(50% + var(--h) * .073); } /* 얼굴 오른쪽 옆 */
+/* 폰: 옆자리가 없어서 머리 위에 */
+@media (max-width: 767px) {
+  .sit { transform: translateX(-50%); }
+  .tone:has(.sit) > .bubble { bottom: calc(var(--h) * .9 - 4px); left: min(50% + var(--h) * .02, 100% - 250px); }
+}
+/* PC: 5, 7, 11쪽 말풍선을 캐릭터 머리 옆에 */
+@media (min-width: 768px) {
+  .one .tone:has(.tall) .bubble { right: 21%; }
+  .one.p7 .bubble { top: 20%; left: 15%; }
+  .one .tone:has(.mid) .bubble { top: 29%; }
+}
 /* ===== 6쪽: 도구 ===== */
 .p6 { grid-template-rows: 1fr 1.25fr; }
 .tool { padding: 26px; }
@@ -416,7 +431,7 @@ button.note { width: 100%; border: 0; text-align: left; cursor: pointer; }
   display: grid;
   place-items: center;
 }
-.app svg { width: 26px; }
+.app img { width: 26px; }
 .mail-app { background: linear-gradient(#3fa4ff, #1a7cf5); }
 .note-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .note-top { display: flex; justify-content: space-between; gap: 8px; }
@@ -460,6 +475,7 @@ button.note { width: 100%; border: 0; text-align: left; cursor: pointer; }
   .p2 .coral, .now { min-height: 240px; }
   .next { display: none; }        /* 웹툰은 스크롤이라 '다음 장' 버튼 필요 없음 */
   .tone:has(.tall) { min-height: 460px; }
+  .tone:has(.sit) { height: 460px; } /* 컨테이너 단위(cqh)는 min-height만으론 0이 됨 */
 
   .title { padding: 26px 22px 46px; } /* 아래쪽은 GitHub에서 전체보기 자리 */
   /* 제목은 좁은 화면에서도 2줄 그대로: 화면 너비에 맞춰 글자 크기 조절 */
@@ -473,6 +489,20 @@ button.note { width: 100%; border: 0; text-align: left; cursor: pointer; }
   .chips { max-width: 70%; }
   .p1 .fx { top: 10%; right: 6%; font-size: 34px; }
   .p3 .bubble { top: 8%; font-size: 22px; padding: 12px 18px; } /* 좁은 컷이라 얼굴 가리지 않게 */
+  .p3 .pic { left: 50%; } /* 3쪽: 캐릭터 가운데 */
+  .now .bubble { right: auto; left: calc(4% + 160px); } /* 4쪽: 캐릭터 머리 옆 */
+  .tool .chips:first-of-type { max-width: none; } /* 6쪽: 첫 줄 3개씩 한 줄 */
+  .p7 .bubble { top: 14%; left: auto; right: min(150px, 100% - 190px); } /* 7쪽: 캐릭터 머리 옆 */
+}
+
+/* 아주 좁은 폰(400px 이하): 얼굴·칩 가리지 않게 */
+@media (max-width: 400px) {
+  .big .bubble { top: 40px; right: 2%; font-size: 22px; padding: 12px 18px; }
+  .one .tone:has(.tall) .tall { transform: translateX(-95%); }
+  .one .tone:has(.tall) .bubble { right: 4%; font-size: 22px; padding: 12px 18px; }
+  .corner { height: 120px; }
+  .chips li { padding: 4px 10px; } /* 6쪽 첫 줄 3개가 한 줄에 들어가게 */
+  .tool { padding: 26px 18px; }
 }
 
 /* 태블릿(한 쪽씩 보기)에서는 모든 쪽이 오른쪽 페이지처럼 */

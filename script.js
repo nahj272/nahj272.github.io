@@ -179,6 +179,7 @@ if (phone.matches) {
   // 키보드: → · 스페이스바 · 엔터 = 다음 장, ← = 이전 장
   document.addEventListener("keydown", (e) => {
     const onBtn = e.target.closest("a, button"); // 버튼에 있을 땐 버튼 동작 그대로
+    if (e.repeat) { if (e.key === " " && !onBtn) e.preventDefault(); return; } // 꾹 누르면 한 장만
 
     if (e.key === "ArrowRight") flip.flipNext();
     if (e.key === "ArrowLeft") flip.flipPrev();
