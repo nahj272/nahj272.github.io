@@ -242,13 +242,13 @@ h1 {
 .one .mid { height: 62%; }
 /* 9쪽: 그림 크기를 컷에 맞추고, 말풍선은 그림 기준으로 머리 옆에 */
 .tone:has(.sit) { container-type: size; }
-.tone:has(.sit) > * { --h: min(100cqh - 120px, 100cqw * 1315 / 1197); } /* 위쪽은 말풍선 자리 */
-.sit { left: 50%; height: var(--h); transform: translateX(-58%); }
-.tone:has(.sit) > .bubble { top: auto; right: auto; bottom: calc(var(--h) * .7 - 4px); left: calc(50% + var(--h) * .073); } /* 얼굴 오른쪽 옆 */
+.tone:has(.sit) > * { --h: min(100cqh - 120px, 100cqw * 1128 / 776); } /* 위쪽은 말풍선 자리 */
+.sit { left: 50%; height: var(--h); transform: translateX(-62%); }
+.tone:has(.sit) > .bubble { top: auto; right: auto; bottom: calc(var(--h) * .6 - 4px); left: calc(50% + var(--h) * .085); } /* 얼굴 오른쪽 옆 */
 /* 폰: 옆자리가 없어서 머리 위에 */
 @media (max-width: 767px) {
   .sit { transform: translateX(-50%); }
-  .tone:has(.sit) > .bubble { bottom: calc(var(--h) * .9 - 4px); left: min(50% + var(--h) * .02, 100% - 250px); }
+  .tone:has(.sit) > .bubble { bottom: calc(var(--h) * .97 - 4px); left: min(50% + var(--h) * .02, 100% - 250px); }
 }
 /* PC: 5, 7, 11쪽 말풍선을 캐릭터 머리 옆에 */
 @media (min-width: 768px) {
