@@ -326,9 +326,9 @@ h1 {
 }
 .mail:hover { background: var(--coral); color: #fff; }
 .mails { display: flex; gap: 10px; }
-.links { display: flex; gap: 16px; margin-top: 14px; font-weight: 500; }
-.links > * { text-decoration: underline; text-underline-offset: 3px; }
-.links > *:hover { color: var(--coral); }
+.end .links { display: flex; gap: 16px; margin-top: 14px; font-weight: 500; }
+.end .links > * { text-decoration: underline; text-underline-offset: 3px; }
+.end .links > *:hover { color: var(--coral); }
 .heart { width: 70px; margin-top: 28px; transform: rotate(-8deg); }
 
 /* ===== 책 옆 카페 테이블 소품 ===== */
