@@ -299,6 +299,8 @@ h1 {
 .links { display: flex; gap: 6px; }
 .more { font-weight: 700; font-size: 12px; white-space: nowrap; border: 2px solid var(--ink); padding: 1px 10px; }
 .more:hover { color: var(--coral); border-color: var(--coral); }
+.more.soon { border-style: dashed; opacity: .55; cursor: default; }
+.more.soon:hover { color: inherit; border-color: var(--ink); }
 
 /* ===== 10쪽: 엔딩 ===== */
 .end {
