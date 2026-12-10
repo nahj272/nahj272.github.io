@@ -242,13 +242,13 @@ h1 {
 .one .mid { height: 62%; }
 /* 9쪽: 그림 크기를 컷에 맞추고, 말풍선은 그림 기준으로 머리 옆에 */
 .tone:has(.sit) { container-type: size; }
-.tone:has(.sit) > * { --h: min(100cqh - 120px, 100cqw * 1315 / 1197); } /* 위쪽은 말풍선 자리 */
-.sit { left: 50%; height: var(--h); transform: translateX(-58%); }
-.tone:has(.sit) > .bubble { top: auto; right: auto; bottom: calc(var(--h) * .7 - 4px); left: calc(50% + var(--h) * .073); } /* 얼굴 오른쪽 옆 */
+.tone:has(.sit) > * { --h: min(100cqh - 120px, 100cqw * 1128 / 776); } /* 위쪽은 말풍선 자리 */
+.sit { left: 50%; height: var(--h); transform: translateX(-62%); }
+.tone:has(.sit) > .bubble { top: auto; right: auto; bottom: calc(var(--h) * .6 - 4px); left: calc(50% + var(--h) * .085); } /* 얼굴 오른쪽 옆 */
 /* 폰: 옆자리가 없어서 머리 위에 */
 @media (max-width: 767px) {
   .sit { transform: translateX(-50%); }
-  .tone:has(.sit) > .bubble { bottom: calc(var(--h) * .9 - 4px); left: min(50% + var(--h) * .02, 100% - 250px); }
+  .tone:has(.sit) > .bubble { bottom: calc(var(--h) * .97 - 4px); left: min(50% + var(--h) * .02, 100% - 250px); }
 }
 /* PC: 5, 7, 11쪽 말풍선을 캐릭터 머리 옆에 */
 @media (min-width: 768px) {
@@ -299,6 +299,8 @@ h1 {
 .links { display: flex; gap: 6px; }
 .more { font-weight: 700; font-size: 12px; white-space: nowrap; border: 2px solid var(--ink); padding: 1px 10px; }
 .more:hover { color: var(--coral); border-color: var(--coral); }
+.more.soon { border-style: dashed; opacity: .55; cursor: default; }
+.more.soon:hover { color: inherit; border-color: var(--ink); }
 
 /* ===== 10쪽: 엔딩 ===== */
 .end {
@@ -326,9 +328,9 @@ h1 {
 }
 .mail:hover { background: var(--coral); color: #fff; }
 .mails { display: flex; gap: 10px; }
-.links { display: flex; gap: 16px; margin-top: 14px; font-weight: 500; }
-.links > * { text-decoration: underline; text-underline-offset: 3px; }
-.links > *:hover { color: var(--coral); }
+.end .links { display: flex; gap: 16px; margin-top: 14px; font-weight: 500; }
+.end .links > * { text-decoration: underline; text-underline-offset: 3px; }
+.end .links > *:hover { color: var(--coral); }
 .heart { width: 70px; margin-top: 28px; transform: rotate(-8deg); }
 
 /* ===== 책 옆 카페 테이블 소품 ===== */
