@@ -481,7 +481,7 @@ button.note { width: 100%; border: 0; text-align: left; cursor: pointer; }
   .title { padding: 26px 22px 46px; } /* 아래쪽은 GitHub에서 전체보기 자리 */
   /* 제목은 좁은 화면에서도 2줄 그대로: 화면 너비에 맞춰 글자 크기 조절 */
   h1 { font-size: min(56px, calc((100vw - 90px) / 9.6)); white-space: nowrap; }
-  .title .memo { font-size: min(22px, calc((100vw - 90px) / 13.5)); white-space: nowrap; }
+  .title .memo { font-size: min(22px, calc((100vw - 90px) / 14.6)); white-space: nowrap; }
   .step { padding: 24px 22px; gap: 4px; min-height: 170px; }
   .step:has(.box) { padding-top: 56px; min-height: 200px; }
   .to { margin-top: 6px; font-size: 24px; }
