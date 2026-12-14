@@ -11,17 +11,18 @@ if (phone.matches) {
     bar.style.width = (scrollY / max) * 100 + "%";
   });
 } else {
-  // 두 쪽을 합친 넓은 한 쪽 (1280 x 910px로 디자인)
-  const PW = 1280;
+  // 한 쪽 640 x 910px, 두 쪽 펼쳐서 1280px
+  const PW = 640;
   const PH = 910;
-  book.style.width = PW + "px";
+  const BW = PW * 2;
+  book.style.width = BW + "px";
   book.style.height = PH + "px";
 
   // 화면에 맞춰 책 전체를 같은 비율로 키우고 줄이기
   let k = 1;
   function fit() {
-    k = Math.min(innerWidth / PW, innerHeight / PH); // 여백 없이 화면 높이에 꽉
-    const x = (innerWidth - PW * k) / 2;
+    k = Math.min(innerWidth / BW, innerHeight / PH); // 여백 없이 화면 높이에 꽉
+    const x = (innerWidth - BW * k) / 2;
     const y = (innerHeight - PH * k) / 2;
     book.style.transform = `translate(${x}px, ${y}px) scale(${k})`;
 
@@ -37,13 +38,16 @@ if (phone.matches) {
     height: PH,
     size: "fixed",
     autoSize: false,
-    usePortrait: true, // 한 쪽씩 보기
+    usePortrait: false, // 두 쪽 펼쳐서
     showCover: false,
     flippingTime: 900,
     maxShadowOpacity: 0.45,
     mobileScrollSupport: false,
   });
   flip.loadFromHTML(document.querySelectorAll(".page"));
+
+  // 넘기는 중인지 표시 (표지 가운데 틈 처리용)
+  flip.on("changeState", (e) => book.classList.toggle("turning", e.data !== "read"));
 
   // 화면 크기 때문에 새로 그렸다면 보던 쪽으로 돌아가기
   const saved = sessionStorage.getItem("page");
@@ -74,20 +78,16 @@ if (phone.matches) {
     if (onLink) return false;
     const r = flip.getRender().getRect();
     const right = r.left + r.width;
-    const left = right - r.pageWidth;
+    const left = right - r.pageWidth * 2;
     const bottom = pos.y > r.top + r.height - CH;
     return bottom && (pos.x > right - CW || pos.x < left + CW);
   }
 
-  // 마우스를 올렸을 때 접히는 모서리: 오른쪽 아래만 (왼쪽은 저절로 넘어가서 클릭만)
+  // 마우스를 올렸을 때 접히는 모서리: 아래 양쪽만
   const ctrl = flip.getFlipController();
   ctrl.isPointOnCorners = inCorner; // 라이브러리 기본 모서리 크기 대신
   const showCorner = ctrl.showCorner.bind(ctrl);
-  ctrl.showCorner = (pos) => {
-    const r = flip.getRender().getRect();
-    const onRight = pos.x > r.left + r.width - CW;
-    showCorner(onRight && inCorner(pos) ? pos : { x: -1, y: -1 });
-  };
+  ctrl.showCorner = (pos) => showCorner(inCorner(pos) ? pos : { x: -1, y: -1 });
 
   // 잡고 끌거나 클릭해서 넘기기: 아래 모서리에서 시작할 때만
   const startTouch = flip.startUserTouch.bind(flip);
@@ -101,11 +101,19 @@ if (phone.matches) {
   flip.flipNext = () => next("bottom");
   flip.flipPrev = () => prev("bottom");
 
-  // 핸드폰을 누르면 연락처 페이지(6쪽)로
+  // 목차: 누르면 그 장으로
+  document.querySelectorAll("[data-go]").forEach((a) =>
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      flip.flip(Number(a.dataset.go), "bottom");
+    })
+  );
+
+  // 핸드폰을 누르면 연락처 펼침면(11~12쪽)으로
   // 이미 연락처 페이지면: 짧게 진동 + 아이폰 알림
   const phoneBtn = document.getElementById("phone");
   const notes = document.getElementById("notes");
-  const lastPage = 5;
+  const lastPage = 12;
 
   // 3.5초 뒤 자동으로 닫기 (마우스를 올리면 멈춤)
   let hideTimer;
@@ -137,19 +145,19 @@ if (phone.matches) {
   });
   phoneBtn.addEventListener("animationend", () => phoneBtn.classList.remove("buzz"));
 
-  // 커피 잔: 작업 페이지(3~5쪽)에선 빈 잔, 누르면 작업 페이지로
+  // 커피 잔: 작업 펼침면(3~8쪽)에선 빈 잔, 누르면 작업으로
   const cupBtn = document.getElementById("cup");
-  const onWork = (i) => i >= 2 && i <= 4;
-  function updateCup(i) {
-    cupBtn.classList.toggle("empty", onWork(i));
+  const onWork = () => flip.getCurrentPageIndex() >= 4 && flip.getCurrentPageIndex() <= 9;
+  function updateCup() {
+    cupBtn.classList.toggle("empty", onWork());
     cupBtn.dataset.tip = "작업";
   }
-  updateCup(flip.getCurrentPageIndex());
-  flip.on("flip", (e) => updateCup(e.data));
+  updateCup();
+  flip.on("flip", updateCup);
 
   cupBtn.addEventListener("click", () => {
-    if (onWork(flip.getCurrentPageIndex())) cupBtn.dataset.tip = "다 마셨어요!";
-    else flip.flip(2, "bottom");
+    if (onWork()) cupBtn.dataset.tip = "다 마셨어요!";
+    else flip.flip(4, "bottom");
   });
 
   // 알림을 누르면 복사 후 닫기
@@ -171,10 +179,8 @@ if (phone.matches) {
     if (!e.target.closest("#phone, #notes")) showNotes(false);
   });
 
-  // '다음 장' 버튼
-  document.querySelectorAll(".next").forEach((b) =>
-    b.addEventListener("click", () => flip.flipNext())
-  );
+  // 표지 '다음 장' 버튼
+  document.querySelector(".next").addEventListener("click", () => flip.flipNext());
 
   // 키보드: → · 스페이스바 · 엔터 = 다음 장, ← = 이전 장
   document.addEventListener("keydown", (e) => {
