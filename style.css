@@ -169,37 +169,67 @@ h1 {
 .hello .pic { left: 50%; bottom: -4px; height: 80%; max-width: none; transform: translateX(-50%); }
 .hello .bubble { top: 9%; left: 8%; font-size: 32px; }
 
-/* 목차 */
-.toc { display: flex; align-items: center; padding: 0 44px; }
-.toc .pic { right: 4%; height: 26%; max-width: none; }
-.toc ol { list-style: none; width: 100%; display: grid; gap: 30px; }
-.toc a { display: flex; align-items: baseline; gap: 12px; font-family: "LevelUp", sans-serif; font-weight: 700; font-size: 30px; }
-.toc a::before { content: ""; order: 1; flex: 1; border-bottom: 3px dotted rgba(44,44,44,.35); }
-.toc i { order: 2; font-style: normal; font-size: 22px; color: var(--brown); }
-.toc a:hover { color: var(--deep); }
-/* 프로젝트 아래 작업 3개: 들여쓰고 작게 */
-.group ol { width: auto; margin: 18px 0 0 28px; gap: 16px; }
-.group ol a { font-size: 23px; font-weight: 500; }
-.group ol i { font-size: 18px; }
+/* 뒷표지: 표지와 같은 집중선, 가운데에 이름만 */
+.back { background: none !important; }
+.back-cover { flex-direction: column; justify-content: center; text-align: center; }
+.back-cover::before {
+  background:
+    radial-gradient(circle at 50% 50%, #fff 0 150px, transparent 260px),
+    repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,.55) 0 1.5deg, transparent 1.5deg 5deg, rgba(255,255,255,.75) 5deg 5.7deg, transparent 5.7deg 11deg);
+}
+.back-cover > * { position: relative; }
+.back-cover .vol { margin-bottom: 14px; }
 
-/* ===== 작업 펼침면: 왼쪽 소개 ===== */
-.intro { grid-template-rows: auto 1fr; gap: 26px; }
-.about-work { padding: 18px 8px 0; }
-.tag { display: inline-block; background: var(--ink); color: var(--paper); padding: 3px 14px; font-size: 16px; margin-bottom: 18px; }
-.about-work h2 { font-family: "LevelUp", sans-serif; font-weight: 700; font-size: 52px; line-height: 1.2; }
-.line { font-size: 22px; color: #5c564e; margin-top: 6px; }
-.role { margin-top: 22px; font-size: 21px; font-weight: 700; }
-.role b { display: inline-block; margin-right: 12px; padding: 1px 12px; background: var(--lavender); font-size: 16px; font-weight: 500; vertical-align: 2px; }
-.links { display: flex; gap: 8px; margin-top: 26px; }
-.more { font-weight: 700; font-size: 17px; white-space: nowrap; border: 2px solid var(--ink); padding: 2px 16px; background: #fff; }
+/* ===== 작업: 표지처럼 두 쪽에 걸친 한 장 (위 설명 + 아래 큰 화면) ===== */
+.wide-page { background: none !important; }
+.wide { position: relative; width: 1280px; height: 100%; background: var(--paper); }
+.wide-page.right .wide { margin-left: -640px; }
+.book:not(.turning) .wide-page:not(.right) { overflow: visible !important; z-index: 3 !important; }
+.spread-in { display: grid; grid-template-rows: auto 1fr; gap: 18px; height: 100%; padding: 30px 28px 44px; }
+.wide .about-work { display: grid; grid-template-columns: 400px max-content max-content; column-gap: 36px; }
+.wide .about-work > :nth-child(-n+3), .wide .links { grid-column: 1; }
+.wide .links { align-self: start; }
+.wide .role { grid-column: 2; grid-row: 1 / span 4; white-space: nowrap; }
+.wide .num.l { left: 28px; right: auto; }
+.wide-page .wide .num.r { left: auto; right: 28px; }
+
+/* 위: 설명 */
+.about-work { padding: 0 8px; }
+.tag { justify-self: start; background: var(--ink); color: var(--paper); padding: 3px 14px; font-size: 15px; margin-bottom: 6px; }
+.about-work h2 { font-family: "LevelUp", sans-serif; font-weight: 700; font-size: 44px; line-height: 1.2; }
+.line { font-size: 19px; color: #5c564e; }
+/* 맡은 부분: 화면 이름 + 한 일 */
+.role { padding-top: 6px; }
+.role b { display: inline-block; padding: 1px 12px; background: var(--lavender); font-size: 15px; font-weight: 500; }
+.role ul { margin-top: 10px; display: grid; gap: 6px; }
+.role li { display: grid; grid-template-columns: 140px 1fr; font-size: 18px; color: #5c564e; }
+.role em { font-style: normal; font-weight: 500; color: var(--ink); }
+.role .solo em { grid-column: 1 / -1; }
+.links { display: flex; gap: 8px; margin-top: 14px; }
+.more { font-weight: 700; font-size: 16px; white-space: nowrap; border: 2px solid var(--ink); padding: 2px 16px; background: #fff; }
 .more:hover { color: var(--deep); border-color: var(--deep); }
-.chara .pic { right: 6%; height: 88%; max-width: none; }
-.chara .bubble { top: 10%; left: 7%; }
 
-/* ===== 작업 펼침면: 오른쪽 작업 화면 ===== */
-.show { align-content: center; }
-.shot img { width: 100%; }
+/* 아래: 큰 화면 (누르면 README) */
+.stage { display: flex; justify-content: center; align-items: flex-start; min-height: 0; padding-top: 30px; }
+.shot-link { position: relative; z-index: 1; display: block; }
+.shot { display: block; overflow: visible; }
+.shot img { width: auto; height: auto; max-width: 1218px; max-height: 590px; }
+.shot-link:hover .cut { border-color: var(--deep); }
+/* 화면 이름표: 화면 위 왼쪽에 붙은 나레이션 상자 */
+.cap { position: absolute; left: -3px; bottom: 100%; display: flex; gap: 10px; align-items: baseline; background: #fff; border: 3px solid var(--ink); border-bottom: 0; padding: 3px 14px; font-size: 15px; color: #5c564e; white-space: nowrap; }
+.cap b { color: var(--ink); }
+/* 돌하루팡: BEFORE · AFTER 나란히 */
+.duo { gap: 24px; }
+.duo .shot img { max-height: 505px; }
 
+/* 화면 위로 빼꼼 내다보는 캐릭터 + 말풍선 */
+.peek { display: flex; align-items: flex-start; }
+.peek .pic { position: static; height: 210px; max-width: none; }
+/* 맡은 부분 옆에 선 캐릭터 */
+/* 캐릭터: 맡은 부분 바로 옆 */
+.wide .peek.side { grid-column: 3; grid-row: 1 / span 4; align-self: end; margin-bottom: -18px; }
+.wide .peek.side .pic { height: 190px; }
+.peek .bubble { position: relative; margin: 6px -10px 0 0; font-size: 22px; padding: 12px 20px; white-space: nowrap; }
 /* ===== 7쪽: 툴 ===== */
 .tools { grid-template-rows: repeat(4, 1fr); }
 .tool { display: flex; align-items: center; justify-content: center; padding-top: 22px; }
@@ -217,6 +247,9 @@ h1 {
 .steps b { color: var(--deep); font-size: 17px; }
 .steps span { font-size: 17px; color: #5c564e; }
 .steps strong { grid-column: 2; font-family: "LevelUp", sans-serif; font-size: 26px; line-height: 1.3; }
+.edu { display: grid; grid-template-columns: 100px 1fr; align-items: baseline; margin-top: 30px; padding-top: 22px; border-top: 2px dashed rgba(44,44,44,.25); font-size: 16px; color: #5c564e; }
+.edu b { color: var(--deep); font-size: 17px; }
+.edu em { grid-column: 2; font-style: normal; font-size: 15px; color: var(--brown); margin-top: 4px; }
 /* '손으로,' 옆 고양이 */
 .me-cat { display: inline-block; height: 1.2em; width: auto; margin-left: 8px; vertical-align: -0.12em; }
 
@@ -368,7 +401,7 @@ button.note { width: 100%; border: 0; text-align: left; cursor: pointer; }
 
   .book { position: static; width: auto !important; height: auto !important; transform: none !important; box-shadow: none; }
   .book { padding-bottom: 40px; }
-  .cover-page.right { display: none; }
+  .cover-page.right, .wide-page.right { display: none; }
   .cover-page .cover { width: auto; }
   .page { background: none !important; overflow: visible; }
   .num, .next { display: none; } /* 웹툰은 스크롤이라 '다음 장' 버튼 필요 없음 */
@@ -392,43 +425,58 @@ button.note { width: 100%; border: 0; text-align: left; cursor: pointer; }
   .hero { right: auto; left: 50%; bottom: 10px; height: 64%; max-height: 135vw; transform: translateX(-50%); }
 
   /* 작업: 소개 → 화면 순서로 */
-  .intro { gap: 14px; }
-  .show { padding-top: 14px; }
+  .wide { width: auto; }
+  .wide .about-work { display: block; }
+  .tag { display: inline-block; }
+  .role { margin-top: 12px; }
+  .spread-in { display: block; height: auto; padding: 32px 16px 0; }
   .about-work { padding: 8px 0 0; }
   .tag { font-size: 13px; margin-bottom: 12px; }
-  .about-work h2 { font-size: 30px; }
-  .line { font-size: 16px; }
+  .about-work h2 { display: block; font-size: 30px; }
+  .line { display: block; font-size: 16px; }
   .role { margin-top: 12px; font-size: 16px; }
   .role b { font-size: 13px; }
   .links { margin-top: 14px; }
   .more { font-size: 14px; }
-  .chara { height: 320px; }
+  /* 말풍선이 머리 위 빈 곳에 오게: 캐릭터는 줄여서 아래로 */
+  .bubble { font-size: 19px; padding: 12px 18px; }
+  .stage { display: block; padding-top: 24px; }
+  .shot img { max-width: 100%; max-height: none; }
+  .peek .pic { height: 160px; }
+  .peek .bubble { font-size: 17px; padding: 10px 16px; }
+  .duo { display: grid; gap: 28px; }
+  .wide .peek.side { justify-content: flex-end; margin: 18px 0 -18px; }
+  .wide .peek.side .pic { height: 160px; }
+  .duo .shot img { max-height: none; }
+  /* 폰: 설명은 화면 아래 줄로 */
+  .cap { position: static; display: block; white-space: normal; border: 0; border-top: 3px solid var(--ink); font-size: 13px; line-height: 1.5; padding: 6px 10px; }
+  .cap b { margin-right: 6px; }
+  .role li { grid-template-columns: 110px 1fr; font-size: 15px; }
 
   .tool .box { font-size: 18px; padding: 4px 16px; }
   .logos { flex-wrap: wrap; justify-content: center; gap: 20px 0; width: 100%; }
   .logos li { width: 33.3%; }
   .logos img { height: 64px; width: auto; margin: 0 auto; }
 
-  .hello { height: 440px; }
-  .hello .bubble { font-size: 24px; top: 48px; }
-  .toc { padding: 52px 20px 150px; }
-  .toc ol { gap: 18px; }
-  .toc a { font-size: 21px; }
-  .toc i { font-size: 16px; }
-  .group ol { margin: 12px 0 0 16px; gap: 12px; }
-  .group ol a { font-size: 17px; }
-  .group ol i { font-size: 14px; }
+  .hello { height: 480px; }
+  .hello .pic { height: 68%; }
+  .hello .bubble { font-size: 20px; top: 46px; left: 14px; }
+  #tools .pic { left: 72%; height: 82%; }
   .tool { padding: 56px 0 22px; }
 
   .story { padding: 64px 20px 32px; }
   .say { font-size: min(32px, calc((100vw - 72px) / 9.5)); }
-  .say { position: relative; }
-  .me-cat { position: absolute; right: 0; top: -1.1em; height: 1.1em; margin: 0; }
+  /* 좁은 화면: 고양이는 '손으로' 위에 */
+  .hand { position: relative; }
+  .me-cat { position: absolute; left: 50%; bottom: 92%; height: 1.1em; margin: 0; transform: translateX(-50%); }
   .desc { font-size: 16px; }
   .desc br { display: none; }
   .steps { margin-top: 28px; }
   .steps li { grid-template-columns: 1fr; }
   .steps strong { grid-column: 1; font-size: 23px; }
+  .edu { grid-template-columns: 1fr; }
+  .edu em { grid-column: 1; }
+  .back { display: none; }
   .bye { height: 640px; }
   .end { padding-top: 48px; }
   .together { font-size: 40px; }
@@ -436,5 +484,5 @@ button.note { width: 100%; border: 0; text-align: left; cursor: pointer; }
   .mail { padding: 8px 18px; font-size: 17px; }
   .git { font-size: 16px; }
   .bye .pic { right: auto; left: 50%; height: 44%; transform: translateX(-50%); bottom: -4px; }
-  .bye .bubble { bottom: 38%; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 20px; }
+  .bye .bubble { bottom: 43%; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 20px; }
 }

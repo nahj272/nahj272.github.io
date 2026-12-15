@@ -64,24 +64,31 @@ if (phone.matches) {
     return { x: (cx - r.left) / k, y: (cy - r.top) / k };
   };
 
-  // 링크·버튼 위에서는 페이지 안 접히게
+  // 링크·버튼 위에서는 페이지 안 접히게 (큰 작업 화면은 모서리만 접히게 예외)
   let onLink = false;
   ["pointermove", "pointerdown"].forEach((type) =>
-    document.addEventListener(type, (e) => (onLink = !!e.target.closest("a, button")), true)
+    document.addEventListener(type, (e) => (onLink = !!e.target.closest("a, button") && !e.target.closest(".shot-link")), true)
   );
 
   // 아래 모서리(오른쪽 = 다음 장, 왼쪽 = 이전 장) 안에 있는지 확인
   // 접히는 모서리 크기
   const CW = 200;
   const CH = 300;
-  function inCorner(pos) {
-    if (onLink) return false;
+  function corner(pos) {
     const r = flip.getRender().getRect();
     const right = r.left + r.width;
     const left = right - r.pageWidth * 2;
     const bottom = pos.y > r.top + r.height - CH;
     return bottom && (pos.x > right - CW || pos.x < left + CW);
   }
+  const inCorner = (pos) => !onLink && corner(pos);
+
+  // 작업 화면을 눌러도 모서리였다면 README 대신 장 넘기기만
+  document.querySelectorAll(".shot-link").forEach((a) =>
+    a.addEventListener("click", (e) => {
+      if (corner(ui.getMousePos(e.clientX, e.clientY))) e.preventDefault();
+    })
+  );
 
   // 마우스를 올렸을 때 접히는 모서리: 아래 양쪽만
   const ctrl = flip.getFlipController();
@@ -101,15 +108,7 @@ if (phone.matches) {
   flip.flipNext = () => next("bottom");
   flip.flipPrev = () => prev("bottom");
 
-  // 목차: 누르면 그 장으로
-  document.querySelectorAll("[data-go]").forEach((a) =>
-    a.addEventListener("click", (e) => {
-      e.preventDefault();
-      flip.flip(Number(a.dataset.go), "bottom");
-    })
-  );
-
-  // 핸드폰을 누르면 연락처 펼침면(11~12쪽)으로
+  // 핸드폰을 누르면 마지막 펼침면(11쪽 + 뒷표지)으로
   // 이미 연락처 페이지면: 짧게 진동 + 아이폰 알림
   const phoneBtn = document.getElementById("phone");
   const notes = document.getElementById("notes");
@@ -145,9 +144,9 @@ if (phone.matches) {
   });
   phoneBtn.addEventListener("animationend", () => phoneBtn.classList.remove("buzz"));
 
-  // 커피 잔: 작업 펼침면(3~8쪽)에선 빈 잔, 누르면 작업으로
+  // 커피 잔: 작업 펼침면(5~10쪽)에선 빈 잔, 누르면 작업으로
   const cupBtn = document.getElementById("cup");
-  const onWork = () => flip.getCurrentPageIndex() >= 4 && flip.getCurrentPageIndex() <= 9;
+  const onWork = () => flip.getCurrentPageIndex() >= 6 && flip.getCurrentPageIndex() <= 11;
   function updateCup() {
     cupBtn.classList.toggle("empty", onWork());
     cupBtn.dataset.tip = "작업";
@@ -157,7 +156,7 @@ if (phone.matches) {
 
   cupBtn.addEventListener("click", () => {
     if (onWork()) cupBtn.dataset.tip = "다 마셨어요!";
-    else flip.flip(4, "bottom");
+    else flip.flip(6, "bottom");
   });
 
   // 알림을 누르면 복사 후 닫기
