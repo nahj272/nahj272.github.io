@@ -190,7 +190,19 @@ h1 {
 .wide .about-work > :nth-child(-n+3), .wide .links { grid-column: 1; }
 .wide .links { align-self: start; }
 .wide .role { grid-column: 2; grid-row: 1 / span 4; white-space: nowrap; }
-.wide .num.l { left: 28px; right: auto; }
+/* 세로로 긴 화면: 왼쪽 설명, 오른쪽 화면 */
+.spread-in.tall { grid-template-columns: 1fr auto; grid-template-rows: 1fr; column-gap: 40px; }
+.wide .tall .about-work { display: flex; flex-direction: column; align-items: flex-start; }
+.wide .tall .role { margin-top: 26px; }
+.wide .tall .links { margin-top: 24px; }
+.wide .tall .peek.side { align-self: flex-start; margin: 28px 0 0; }
+.tall .stage { padding-top: 0; align-items: center; }
+.tall .shot img { max-height: 830px; }
+/* 화면 설명: 맡은 부분과 같은 모양 */
+.wide .desc { white-space: normal; max-width: 540px; }
+.desc p { margin-top: 10px; font-size: 18px; line-height: 1.6; color: #5c564e; }
+.desc p em { display: block; font-style: normal; font-weight: 500; color: var(--ink); }
+.wide .tall .peek.side .pic { height: 330px; }.wide .num.l { left: 28px; right: auto; }
 .wide-page .wide .num.r { left: auto; right: 28px; }
 
 /* 위: 설명 */
@@ -218,9 +230,6 @@ h1 {
 /* 화면 이름표: 화면 위 왼쪽에 붙은 나레이션 상자 */
 .cap { position: absolute; left: -3px; bottom: 100%; display: flex; gap: 10px; align-items: baseline; background: #fff; border: 3px solid var(--ink); border-bottom: 0; padding: 3px 14px; font-size: 15px; color: #5c564e; white-space: nowrap; }
 .cap b { color: var(--ink); }
-/* 돌하루팡: BEFORE · AFTER 나란히 */
-.duo { gap: 24px; }
-.duo .shot img { max-height: 505px; }
 
 /* 화면 위로 빼꼼 내다보는 캐릭터 + 말풍선 */
 .peek { display: flex; align-items: flex-start; }
@@ -441,13 +450,17 @@ button.note { width: 100%; border: 0; text-align: left; cursor: pointer; }
   /* 말풍선이 머리 위 빈 곳에 오게: 캐릭터는 줄여서 아래로 */
   .bubble { font-size: 19px; padding: 12px 18px; }
   .stage { display: block; padding-top: 24px; }
+  .tall .stage { padding-top: 24px; }
+  .wide .tall .about-work { display: block; }
+  .wide .tall .role, .wide .tall .links { margin-top: 14px; }
+  .desc p { font-size: 15px; }
+  .wide .tall .peek.side { margin: 18px 0 -18px; }
+  .wide .tall .peek.side .pic { height: 230px; }
   .shot img { max-width: 100%; max-height: none; }
   .peek .pic { height: 160px; }
   .peek .bubble { font-size: 17px; padding: 10px 16px; }
-  .duo { display: grid; gap: 28px; }
   .wide .peek.side { justify-content: flex-end; margin: 18px 0 -18px; }
   .wide .peek.side .pic { height: 160px; }
-  .duo .shot img { max-height: none; }
   /* 폰: 설명은 화면 아래 줄로 */
   .cap { position: static; display: block; white-space: normal; border: 0; border-top: 3px solid var(--ink); font-size: 13px; line-height: 1.5; padding: 6px 10px; }
   .cap b { margin-right: 6px; }
