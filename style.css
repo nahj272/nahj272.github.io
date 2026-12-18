@@ -224,12 +224,13 @@ h1 {
 /* 아래: 큰 화면 (누르면 README) */
 .stage { display: flex; justify-content: center; align-items: flex-start; min-height: 0; padding-top: 30px; }
 .shot-link { position: relative; z-index: 1; display: block; }
-.shot { display: block; overflow: visible; }
+.shot { display: block; overflow: visible; border: 0; background: none; }
+.shot img { outline: 1px solid rgba(71, 55, 45, .08); }
 .shot img { width: auto; height: auto; max-width: 1218px; max-height: 590px; }
-.shot-link:hover .cut { border-color: var(--deep); }
 /* 화면 이름표: 화면 위 왼쪽에 붙은 나레이션 상자 */
-.cap { position: absolute; left: -3px; bottom: 100%; display: flex; gap: 10px; align-items: baseline; background: #fff; border: 3px solid var(--ink); border-bottom: 0; padding: 3px 14px; font-size: 15px; color: #5c564e; white-space: nowrap; }
-.cap b { color: var(--ink); }
+.cap { position: absolute; left: 0; bottom: 100%; display: flex; gap: 10px; align-items: baseline; padding: 0 0 6px; font-size: 18px; color: #5c564e; white-space: nowrap; }
+.cap b { font-weight: 500; color: var(--ink); }
+.m-only { display: none; }
 
 /* 화면 위로 빼꼼 내다보는 캐릭터 + 말풍선 */
 .peek { display: flex; align-items: flex-start; }
@@ -462,19 +463,25 @@ button.note { width: 100%; border: 0; text-align: left; cursor: pointer; }
   .wide .peek.side { justify-content: flex-end; margin: 18px 0 -18px; }
   .wide .peek.side .pic { height: 160px; }
   /* 폰: 설명은 화면 아래 줄로 */
-  .cap { position: static; display: block; white-space: normal; border: 0; border-top: 3px solid var(--ink); font-size: 13px; line-height: 1.5; padding: 6px 10px; }
+  .cap { position: static; display: block; white-space: normal; border: 0; background: none; font-size: 15px; line-height: 1.5; padding: 8px 0 0; }
+  .desc { display: none; }
   .cap b { margin-right: 6px; }
   .role li { grid-template-columns: 110px 1fr; font-size: 15px; }
 
   .tool .box { font-size: 18px; padding: 4px 16px; }
   .logos { flex-wrap: wrap; justify-content: center; gap: 20px 0; width: 100%; }
   .logos li { width: 33.3%; }
+  /* 폰: 아이콘 4개는 2개씩 두 줄 */
+  .logos li:first-child:nth-last-child(4) { margin-left: 16.6%; }
+  .logos li:nth-child(2):nth-last-child(3) { margin-right: 16.6%; }
   .logos img { height: 64px; width: auto; margin: 0 auto; }
 
   .hello { height: 480px; }
   .hello .pic { height: 68%; }
-  .hello .bubble { font-size: 20px; top: 46px; left: 14px; }
+  /* 말풍선: 캐릭터 머리 옆에 고정 */
+  .hello .bubble { font-size: 20px; top: 46px; left: max(14px, calc(50% - 180px)); }
   #tools .pic { left: 72%; height: 82%; }
+  #tools .bubble { left: max(14px, calc(72% - 190px)); }
   .tool { padding: 56px 0 22px; }
 
   .story { padding: 64px 20px 32px; }
