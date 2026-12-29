@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>더티 워싱 기모 오버핏 후드티 상세페이지 리디자인</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<p class="notice">상품 사진은 저작권 문제로 회색 처리했어요</p>
+
+<!-- header -->
+<header class="shop">
+  <a class="logo">NONCODE</a>
+  <nav aria-label="상품 분류">
+    <button type="button">NEW</button>
+    <button type="button">OUTER</button>
+    <button type="button">TOP</button>
+    <button type="button">BOTTOM</button>
+    <button type="button">ACC</button>
+    <button type="button">COMMUNITY</button>
+  </nav>
+  <div class="icons">
+    <button type="button" aria-label="검색"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg></button>
+    <div class="menu"><button type="button" aria-label="마이페이지"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21c.8-4.500 4-6.500 8.500-6.500s7.700 2 8.500 6.500"/></svg></button><ul><li><a>LOGIN</a></li><li><a>JOIN US</a></li><li><a>ORDER</a></li><li><a>MY PAGE</a></li></ul></div>
+    <button type="button" aria-label="장바구니"><svg viewBox="0 0 24 24"><path d="M4 8h16v13H4z"/><path d="M8.500 8V6.500a3.500 3.500 0 0 1 7 0V8"/></svg></button>
+  </div>
+</header>
+
+<!-- 구매 영역 -->
+<div class="buy" id="buy">
+  <div class="photo">
+    <span class="ph main" role="img" aria-label="블랙 · 앞면 사진 자리">블랙 · 앞면</span>
+    <div class="thumbs">
+      <button type="button" aria-label="블랙 앞면 사진" aria-pressed="true"><span class="ph" role="img" aria-label="블랙 · 앞면 사진 자리">블랙 · 앞면</span></button>
+      <button type="button" aria-label="블랙 착용 사진" aria-pressed="false"><span class="ph" role="img" aria-label="블랙 · 착용 사진 자리">블랙 · 착용</span></button>
+      <button type="button" aria-label="두 색상 사진" aria-pressed="false"><span class="ph light" role="img" aria-label="두 색상 함께 사진 자리">두 색상 함께</span></button>
+      <button type="button" aria-label="멜란지그레이 착용 사진" aria-pressed="false"><span class="ph light" role="img" aria-label="그레이 · 착용 사진 자리">그레이 · 착용</span></button>
+    </div>
+  </div>
+  <div class="info">
+    <strong class="title">플래너 더티 워싱 기모 오버핏 후드티</strong>
+    <div class="price">53,000원</div>
+    <dl class="ship">
+      <div><dt>국내배송</dt><dd>전국지역</dd></div>
+      <div><dt>배송방법</dt><dd>택배</dd></div>
+      <div><dt>배송비</dt><dd>3,000원 (6만원 이상 무료)</dd></div>
+    </dl>
+    <div class="option">
+      <span>색상</span>
+      <div>
+        <button type="button" data-photo="1" aria-pressed="false">블랙</button>
+        <button type="button" data-photo="3" aria-pressed="false">멜란지그레이</button>
+      </div>
+    </div>
+    <div class="option"><span>사이즈</span><div><em>One Size</em></div></div>
+    <div class="total"><span>TOTAL PRICE</span><output>0원 (0개)</output></div>
+    <button type="button" class="now">BUY IT NOW</button>
+    <div class="sub"><button type="button">CART</button><button type="button">WISH LIST</button></div>
+  </div>
+</div>
+
+<!-- 탭 -->
+<nav class="tabs" aria-label="상품 정보"><a class="on" href="#detail">DETAIL</a><a href="#guide">GUIDE</a><a>REVIEW</a><a>Q&amp;A</a></nav>
+
+<!-- 상세페이지 -->
+<main class="page">
+
+  <!-- 첫 화면 -->
+  <section class="hero">
+    <p class="name">Planner Dirty Wash Fleece-Lined Oversized Hoodie</p>
+    <h1>보정 없이, 이 핏 그대로</h1>
+    <p>도톰한 기모와 탄탄한 원단감,<br>더티 워싱으로 스트릿한 무드를 연출해 주는 오버핏 후드티</p>
+    <div class="duo">
+      <div><span class="ph" role="img" aria-label="착용 사진 · 앞 사진 자리">착용 사진 · 앞</span></div>
+      <div><span class="ph" role="img" aria-label="착용 사진 · 뒤 사진 자리">착용 사진 · 뒤</span></div>
+    </div>
+  </section>
+
+  <!-- 핵심 정보 -->
+  <section class="facts">
+    <dl>
+      <div><dt>소재</dt><dd>면 100%</dd></div>
+      <div><dt>안쪽</dt><dd>도톰한 기모</dd></div>
+      <div><dt>핏</dt><dd>루즈핏</dd></div>
+      <div><dt>사이즈</dt><dd>One Size</dd></div>
+    </dl>
+  </section>
+
+  <!-- 디테일 -->
+  <section class="detail" id="detail">
+    <h2>디테일</h2>
+    <div class="duo wash">
+      <div><span class="ph" role="img" aria-label="워싱 확대 · 블랙 등판 사진 자리">워싱 확대 · 블랙 등판</span></div>
+      <div><span class="ph light" role="img" aria-label="워싱 확대 · 멜란지그레이 사진 자리">워싱 확대 · 멜란지그레이</span></div>
+    </div>
+    <h3>유니크한 더티 워싱</h3>
+    <p>힙하고 스트릿한 무드를 자연스럽게 완성합니다.</p>
+    <div class="points">
+      <div>
+        <span class="ph" role="img" aria-label="프린트 확대 사진 자리">프린트 확대</span>
+        <h3>프린트</h3>
+      </div>
+      <div>
+        <span class="ph" role="img" aria-label="안쪽 기모 확대 사진 자리">안쪽 기모 확대</span>
+        <h3>도톰한 기모</h3>
+        <p>포근하고 따뜻하게 입을 수 있습니다.</p>
+      </div>
+    </div>
+    <!-- --x, --y: 확대 위치 -->
+    <div class="zoom">
+      <figure><div><span class="ph" role="img" aria-label="후드 확대 사진 자리">후드 확대</span></div><figcaption>후드</figcaption></figure>
+      <figure><div><span class="ph" role="img" aria-label="소매 확대 사진 자리">소매 확대</span></div><figcaption>소매</figcaption></figure>
+      <figure><div><span class="ph" role="img" aria-label="밑단 확대 사진 자리">밑단 확대</span></div><figcaption>밑단</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 착용샷 - 블랙 (휠 슬라이드) -->
+  <section class="fit">
+    <h2>흐트러짐 없이 깔끔한 핏</h2>
+    <p>탄탄한 원단감과 여유 있는 오버핏 실루엣이 어우러집니다.<br>별도의 핏·실루엣 보정을 거치지 않은 착용 컷입니다.</p>
+    <div class="wheel">
+      <div class="stage">
+        <div class="color-name"><i class="chip" style="background:#15171b"></i>블랙<span class="count"></span></div>
+        <div class="slide-box">
+          <div class="slides" tabindex="0" role="group" aria-label="블랙 착용 사진">
+            <span class="ph" role="img" aria-label="착용 사진 · 앞 사진 자리">착용 사진 · 앞</span>
+            <span class="ph" role="img" aria-label="착용 사진 · 한쪽 팔을 올린 모습 사진 자리">착용 사진 · 한쪽 팔을 올린 모습</span>
+            <span class="ph" role="img" aria-label="착용 사진 · 옆 사진 자리">착용 사진 · 옆</span>
+            <span class="ph" role="img" aria-label="착용 사진 · 양팔을 벌린 모습 사진 자리">착용 사진 · 양팔을 벌린 모습</span>
+            <span class="ph" role="img" aria-label="착용 사진 · 뒤 사진 자리">착용 사진 · 뒤</span>
+          </div>
+          <button type="button" class="arrow prev" aria-label="이전 사진"><svg viewBox="0 0 16 40"><path d="M13 3L4 20l9 17"/></svg></button>
+          <button type="button" class="arrow next" aria-label="다음 사진"><svg viewBox="0 0 16 40"><path d="M3 3l9 17-9 17"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 착용샷 - 멜란지그레이 -->
+  <section class="gray">
+    <div class="color-name"><i class="chip" style="background:#8b8c8d"></i>멜란지그레이</div>
+    <div class="pair">
+      <span class="ph light" role="img" aria-label="착용 사진 · 앞 사진 자리">착용 사진 · 앞</span>
+      <span class="ph light" role="img" aria-label="착용 사진 · 옆 사진 자리">착용 사진 · 옆</span>
+    </div>
+  </section>
+
+  <!-- 옷 사진 -->
+  <section class="cuts">
+    <span class="ph" role="img" aria-label="블랙 · 앞면 사진 자리">블랙 · 앞면</span>
+    <span class="ph" role="img" aria-label="블랙 · 뒷면 사진 자리">블랙 · 뒷면</span>
+    <span class="ph light" role="img" aria-label="두 색상 함께 사진 자리">두 색상 함께</span>
+  </section>
+
+  <!-- 옷 정보 -->
+  <section class="guide" id="guide">
+    <h2>SIZE INFO</h2>
+    <table>
+      <tr><th>사이즈</th><th>어깨</th><th>가슴</th><th>소매</th><th>암홀</th><th>팔통</th><th>밑단</th><th>총길이</th></tr>
+      <tr><td>One Size</td><td>74</td><td>79</td><td>57</td><td>34</td><td>29</td><td>53</td><td>74</td></tr>
+    </table>
+    <p>단위: cm</p>
+
+    <h3>MODEL INFO</h3>
+    <p>One Size 착용 - 165cm / 60kg</p>
+
+    <h2>PRODUCT INFO</h2>
+    <p>FABRIC : 면 100%<br>SIZE : ONE SIZE<br>COLOR : 블랙, 멜란지그레이<br>제조국 : 한국</p>
+
+    <h2>DETAIL INFO</h2>
+    <table>
+      <tr><th>핏</th><td>슬림핏</td><td>적당함</td><td class="on">루즈핏</td></tr>
+      <tr><th>두께감</th><td>얇음</td><td>적당함</td><td class="on">두꺼움</td></tr>
+      <tr><th>신축성</th><td>없음</td><td class="on">적당함</td><td>좋음</td></tr>
+      <tr><th>무게감</th><td>가벼움</td><td class="on">적당함</td><td>무거움</td></tr>
+    </table>
+
+    <h3>WASHING</h3>
+    <p>드라이클리닝을 권장합니다.</p>
+
+    <h3>NOTICE</h3>
+    <p>옷을 펴고 한쪽 면만 잰 길이입니다. 재는 방법에 따라 1~3cm 차이가 날 수 있습니다.<br>모니터에 따라 실제 색상과 조금 다르게 보일 수 있습니다.</p>
+  </section>
+
+</main>
+
+<!-- footer -->
+<footer>
+  <p>논코드와 무관한 개인 리디자인 작업입니다.<br>상품 정보 출처: noncode.co.kr (상품번호 9209)</p>
+</footer>
+
+<!-- 구매 바 + TOP 버튼 -->
+<div class="floating">
+  <a class="top" href="#" aria-label="맨 위로">TOP</a>
+  <div class="bar">
+    <div class="bar-name"><strong>플래너 더티 워싱 기모 오버핏 후드티</strong><span>53,000원</span></div>
+    <button type="button">CART</button>
+    <a href="#buy">BUY IT NOW</a>
+  </div>
+</div>
+<!-- 모바일 하단 탭바 -->
+<nav class="tabbar" aria-label="하단 메뉴">
+  <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7.500 9 7.500V21h-6v-6H9v6H3z"/></svg>홈</button>
+  <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>카테고리</button>
+  <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>검색</button>
+  <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21c.8-4.500 4-6.500 8.500-6.500s7.700 2 8.500 6.500"/></svg>마이</button>
+  <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v13H4z"/><path d="M8.500 8V6.500a3.500 3.500 0 0 1 7 0V8"/></svg>장바구니</button>
+</nav>
+</body>
+</html>
