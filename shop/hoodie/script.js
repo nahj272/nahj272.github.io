@@ -78,15 +78,15 @@ document.querySelectorAll('.wheel').forEach((wheel) => {
 });
 
 // 구매 영역: 사진, 색상 선택
-const mainPhoto = document.querySelector('.photo .main');
+let mainPhoto = document.querySelector('.photo .main');
 const thumbs = [...document.querySelectorAll('.thumbs button')];
 const colors = [...document.querySelectorAll('.option button')];
 const press = (list, target) => list.forEach((b) => b.setAttribute('aria-pressed', b === target));
 const showPhoto = (thumb) => {
-  const box = thumb.querySelector('.ph');
-  mainPhoto.textContent = box.textContent;
-  mainPhoto.setAttribute('aria-label', box.getAttribute('aria-label'));
-  mainPhoto.classList.toggle('light', box.classList.contains('light'));
+  const photo = thumb.querySelector('.ph').cloneNode(true);
+  photo.classList.add('main');
+  mainPhoto.replaceWith(photo);
+  mainPhoto = photo;
   press(thumbs, thumb);
 };
 thumbs.forEach((b) => b.addEventListener('click', () => showPhoto(b)));

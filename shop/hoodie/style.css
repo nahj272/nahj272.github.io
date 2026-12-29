@@ -1,4 +1,4 @@
-/* 논코드 후드티 상세페이지 */
+/* 후드티 상세페이지 */
 :root {
   --black: #0f1012;
   --ink: #17181a;
@@ -22,7 +22,7 @@ body {
 @media (max-width: 767px) { .page > * { --u: calc(100cqw / 860); } }
 /* 사진 자리: 회색 상자 */
 .ph { display: grid; place-items: center; width: 100%; padding: 8px; background: #a9abad; color: var(--ink); font-size: clamp(12px, 1.5vw, 15px); font-weight: 500; line-height: 1.4; text-align: center; }
-.ph.light { background: #dededc; }
+img.ph { display: block; padding: 0; object-fit: cover; }
 
 section { padding: calc(130 * var(--u)) 0; }
 h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.3; font-weight: 700; letter-spacing: -.04em; }
@@ -122,10 +122,6 @@ html { scroll-padding-top: var(--head); overflow-anchor: none; }
 .color-name { display: flex; align-items: center; gap: 10px; font-size: clamp(16px, 2vw, 20px); font-weight: 700; letter-spacing: -.02em; }
 .chip { width: 18px; height: 18px; border-radius: 50%; }
 .count { margin-left: auto; font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--gray); font-variant-numeric: tabular-nums; }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: calc(10 * var(--u)); margin-top: calc(10 * var(--u)); }
-.pair .ph { aspect-ratio: 4 / 5; }
-.gray { padding-top: 0; }
-.gray .pair { margin-top: 20px; }
 
 /* 슬라이드 */
 .wheel { margin-top: 36px; }
@@ -162,7 +158,7 @@ html { scroll-padding-top: var(--head); overflow-anchor: none; }
 }
 
 /* 옷 사진 */
-.cuts { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(10 * var(--u)); padding: 0; }
+.cuts { display: grid; grid-template-columns: 1fr 1fr; gap: calc(10 * var(--u)); padding: 0; }
 .cuts .ph { aspect-ratio: 1; }
 
 /* 옷 정보 */

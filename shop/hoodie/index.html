@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>더티 워싱 기모 오버핏 후드티 상세페이지 리디자인</title>
+<title>스타 오르빗 워싱 기모 오버핏 후드티 상세페이지</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="style.css">
 <script src="script.js" defer></script>
 </head>
 <body>
 
-<p class="notice">상품 사진은 저작권 문제로 회색 처리했어요</p>
+<p class="notice">착용 사진은 준비 중이에요</p>
 
 <!-- header -->
 <header class="shop">
-  <a class="logo">NONCODE</a>
+  <a class="logo">STELLA</a>
   <nav aria-label="상품 분류">
     <button type="button">NEW</button>
     <button type="button">OUTER</button>
@@ -34,16 +34,16 @@
 <!-- 구매 영역 -->
 <div class="buy" id="buy">
   <div class="photo">
-    <span class="ph main" role="img" aria-label="블랙 · 앞면 사진 자리">블랙 · 앞면</span>
+    <img class="ph main" src="img/01-black-front.webp" alt="블랙 앞면">
     <div class="thumbs">
-      <button type="button" aria-label="블랙 앞면 사진" aria-pressed="true"><span class="ph" role="img" aria-label="블랙 · 앞면 사진 자리">블랙 · 앞면</span></button>
-      <button type="button" aria-label="블랙 착용 사진" aria-pressed="false"><span class="ph" role="img" aria-label="블랙 · 착용 사진 자리">블랙 · 착용</span></button>
-      <button type="button" aria-label="두 색상 사진" aria-pressed="false"><span class="ph light" role="img" aria-label="두 색상 함께 사진 자리">두 색상 함께</span></button>
-      <button type="button" aria-label="멜란지그레이 착용 사진" aria-pressed="false"><span class="ph light" role="img" aria-label="그레이 · 착용 사진 자리">그레이 · 착용</span></button>
+      <button type="button" aria-label="블랙 앞면 사진" aria-pressed="true"><img class="ph" src="img/01-black-front.webp" alt="블랙 앞면"></button>
+      <button type="button" aria-label="블랙 뒷면 사진" aria-pressed="false"><img class="ph" src="img/02-black-back.webp" alt="블랙 뒷면, 별 프린트"></button>
+      <button type="button" aria-label="착용 사진" aria-pressed="false"><span class="ph" role="img" aria-label="착용 사진 · 앞 사진 자리">착용 사진 · 앞</span></button>
+      <button type="button" aria-label="프린트 확대 사진" aria-pressed="false"><img class="ph" src="img/05-print.webp" alt="별 프린트 확대"></button>
     </div>
   </div>
   <div class="info">
-    <strong class="title">플래너 더티 워싱 기모 오버핏 후드티</strong>
+    <strong class="title">스타 오르빗 워싱 기모 오버핏 후드티</strong>
     <div class="price">53,000원</div>
     <dl class="ship">
       <div><dt>국내배송</dt><dd>전국지역</dd></div>
@@ -53,8 +53,7 @@
     <div class="option">
       <span>색상</span>
       <div>
-        <button type="button" data-photo="1" aria-pressed="false">블랙</button>
-        <button type="button" data-photo="3" aria-pressed="false">멜란지그레이</button>
+        <button type="button" data-photo="0" aria-pressed="false">블랙</button>
       </div>
     </div>
     <div class="option"><span>사이즈</span><div><em>One Size</em></div></div>
@@ -72,9 +71,9 @@
 
   <!-- 첫 화면 -->
   <section class="hero">
-    <p class="name">Planner Dirty Wash Fleece-Lined Oversized Hoodie</p>
-    <h1>보정 없이, 이 핏 그대로</h1>
-    <p>도톰한 기모와 탄탄한 원단감,<br>더티 워싱으로 스트릿한 무드를 연출해 주는 오버핏 후드티</p>
+    <p class="name">Star Orbit Washed Fleece-Lined Oversized Hoodie</p>
+    <h1>힘 빼고 입어도, 핏은 그대로</h1>
+    <p>도톰한 기모와 탄탄한 원단감,<br>빈티지 워싱과 별 프린트로 스트릿한 무드를 더한 오버핏 후드티</p>
     <div class="duo">
       <div><span class="ph" role="img" aria-label="착용 사진 · 앞 사진 자리">착용 사진 · 앞</span></div>
       <div><span class="ph" role="img" aria-label="착용 사진 · 뒤 사진 자리">착용 사진 · 뒤</span></div>
@@ -95,15 +94,16 @@
   <section class="detail" id="detail">
     <h2>디테일</h2>
     <div class="duo wash">
-      <div><span class="ph" role="img" aria-label="워싱 확대 · 블랙 등판 사진 자리">워싱 확대 · 블랙 등판</span></div>
-      <div><span class="ph light" role="img" aria-label="워싱 확대 · 멜란지그레이 사진 자리">워싱 확대 · 멜란지그레이</span></div>
+      <div><img class="ph" src="img/03-wash-front.webp" alt="앞판 워싱 확대"></div>
+      <div><img class="ph" src="img/04-wash-back.webp" alt="뒤판과 소매 워싱 확대"></div>
     </div>
-    <h3>유니크한 더티 워싱</h3>
+    <h3>빈티지 워싱</h3>
     <p>힙하고 스트릿한 무드를 자연스럽게 완성합니다.</p>
     <div class="points">
       <div>
-        <span class="ph" role="img" aria-label="프린트 확대 사진 자리">프린트 확대</span>
-        <h3>프린트</h3>
+        <img class="ph" src="img/05-print.webp" alt="별 프린트 확대">
+        <h3>별 프린트</h3>
+        <p>오래 입은 듯 자연스럽게 바랜 느낌입니다.</p>
       </div>
       <div>
         <span class="ph" role="img" aria-label="안쪽 기모 확대 사진 자리">안쪽 기모 확대</span>
@@ -111,18 +111,17 @@
         <p>포근하고 따뜻하게 입을 수 있습니다.</p>
       </div>
     </div>
-    <!-- --x, --y: 확대 위치 -->
     <div class="zoom">
-      <figure><div><span class="ph" role="img" aria-label="후드 확대 사진 자리">후드 확대</span></div><figcaption>후드</figcaption></figure>
-      <figure><div><span class="ph" role="img" aria-label="소매 확대 사진 자리">소매 확대</span></div><figcaption>소매</figcaption></figure>
-      <figure><div><span class="ph" role="img" aria-label="밑단 확대 사진 자리">밑단 확대</span></div><figcaption>밑단</figcaption></figure>
+      <figure><div><img class="ph" src="img/06-hood.webp" alt="후드 확대"></div><figcaption>후드</figcaption></figure>
+      <figure><div><img class="ph" src="img/07-sleeve.webp" alt="소매 확대"></div><figcaption>소매</figcaption></figure>
+      <figure><div><img class="ph" src="img/08-hem.webp" alt="밑단 확대"></div><figcaption>밑단</figcaption></figure>
     </div>
   </section>
 
   <!-- 착용샷 - 블랙 (휠 슬라이드) -->
   <section class="fit">
     <h2>흐트러짐 없이 깔끔한 핏</h2>
-    <p>탄탄한 원단감과 여유 있는 오버핏 실루엣이 어우러집니다.<br>별도의 핏·실루엣 보정을 거치지 않은 착용 컷입니다.</p>
+    <p>탄탄한 원단감과 여유 있는 오버핏 실루엣이 어우러집니다.</p>
     <div class="wheel">
       <div class="stage">
         <div class="color-name"><i class="chip" style="background:#15171b"></i>블랙<span class="count"></span></div>
@@ -141,20 +140,10 @@
     </div>
   </section>
 
-  <!-- 착용샷 - 멜란지그레이 -->
-  <section class="gray">
-    <div class="color-name"><i class="chip" style="background:#8b8c8d"></i>멜란지그레이</div>
-    <div class="pair">
-      <span class="ph light" role="img" aria-label="착용 사진 · 앞 사진 자리">착용 사진 · 앞</span>
-      <span class="ph light" role="img" aria-label="착용 사진 · 옆 사진 자리">착용 사진 · 옆</span>
-    </div>
-  </section>
-
   <!-- 옷 사진 -->
   <section class="cuts">
-    <span class="ph" role="img" aria-label="블랙 · 앞면 사진 자리">블랙 · 앞면</span>
-    <span class="ph" role="img" aria-label="블랙 · 뒷면 사진 자리">블랙 · 뒷면</span>
-    <span class="ph light" role="img" aria-label="두 색상 함께 사진 자리">두 색상 함께</span>
+    <img class="ph" src="img/01-black-front.webp" alt="블랙 앞면">
+    <img class="ph" src="img/02-black-back.webp" alt="블랙 뒷면, 별 프린트">
   </section>
 
   <!-- 옷 정보 -->
@@ -166,11 +155,8 @@
     </table>
     <p>단위: cm</p>
 
-    <h3>MODEL INFO</h3>
-    <p>One Size 착용 - 165cm / 60kg</p>
-
     <h2>PRODUCT INFO</h2>
-    <p>FABRIC : 면 100%<br>SIZE : ONE SIZE<br>COLOR : 블랙, 멜란지그레이<br>제조국 : 한국</p>
+    <p>FABRIC : 면 100%<br>SIZE : ONE SIZE<br>COLOR : 블랙<br>제조국 : 한국</p>
 
     <h2>DETAIL INFO</h2>
     <table>
@@ -191,14 +177,14 @@
 
 <!-- footer -->
 <footer>
-  <p>논코드와 무관한 개인 리디자인 작업입니다.<br>상품 정보 출처: noncode.co.kr (상품번호 9209)</p>
+  <p>가상의 브랜드로 만든 개인 작업입니다.<br>상품 이미지는 AI로 만들었고, 상품 정보는 예시입니다.</p>
 </footer>
 
 <!-- 구매 바 + TOP 버튼 -->
 <div class="floating">
   <a class="top" href="#" aria-label="맨 위로">TOP</a>
   <div class="bar">
-    <div class="bar-name"><strong>플래너 더티 워싱 기모 오버핏 후드티</strong><span>53,000원</span></div>
+    <div class="bar-name"><strong>스타 오르빗 워싱 기모 오버핏 후드티</strong><span>53,000원</span></div>
     <button type="button">CART</button>
     <a href="#buy">BUY IT NOW</a>
   </div>

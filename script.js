@@ -108,11 +108,11 @@ if (phone.matches) {
   flip.flipNext = () => next("bottom");
   flip.flipPrev = () => prev("bottom");
 
-  // 핸드폰을 누르면 마지막 펼침면(11쪽 + 뒷표지)으로
+  // 핸드폰을 누르면 마지막 펼침면(13쪽 + 뒷표지)으로
   // 이미 연락처 페이지면: 짧게 진동 + 아이폰 알림
   const phoneBtn = document.getElementById("phone");
   const notes = document.getElementById("notes");
-  const lastPage = 12;
+  const lastPage = 14;
 
   // 3.5초 뒤 자동으로 닫기 (마우스를 올리면 멈춤)
   let hideTimer;
@@ -144,9 +144,9 @@ if (phone.matches) {
   });
   phoneBtn.addEventListener("animationend", () => phoneBtn.classList.remove("buzz"));
 
-  // 커피 잔: 작업 펼침면(5~10쪽)에선 빈 잔, 누르면 작업으로
+  // 커피 잔: 작업 펼침면(5~12쪽)에선 빈 잔, 누르면 작업으로
   const cupBtn = document.getElementById("cup");
-  const onWork = () => flip.getCurrentPageIndex() >= 6 && flip.getCurrentPageIndex() <= 11;
+  const onWork = () => flip.getCurrentPageIndex() >= 6 && flip.getCurrentPageIndex() <= 13;
   function updateCup() {
     cupBtn.classList.toggle("empty", onWork());
     cupBtn.dataset.tip = "작업";
